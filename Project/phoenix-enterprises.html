@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phoenix Enterprises — Premium Kitchenware</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--white:#f8faf6;--sage:#7a9e7e;--sage-light:#a8c5ac;--sage-dark:#4d7a52;--sage-pale:#e8f0e9;--black:#111714;--black-soft:#1e2820;--text:#1e2820;--muted:#6b7f6d;--border:#d4e0d5;--card:#ffffff;--red:#c0392b}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;cursor:none}
+.cursor{position:fixed;width:11px;height:11px;background:var(--sage);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:multiply}
+.cursor-ring{position:fixed;width:34px;height:34px;border:1.5px solid var(--sage);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease}
+.cursor.hov{width:6px;height:6px}.cursor-ring.hov{width:48px;height:48px;opacity:.5}
+/* TOPBAR */
+.topbar{background:var(--black);color:rgba(255,255,255,.8);text-align:center;padding:9px 16px;font-size:12.5px;letter-spacing:.3px;overflow:hidden;position:relative}
+.topbar::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 48px,rgba(122,158,126,.07) 48px,rgba(122,158,126,.07) 49px)}
+.topbar span{color:var(--sage-light);font-weight:600}
+/* NAV */
+nav{background:rgba(248,250,246,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:500;transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 24px rgba(17,23,20,.1)}
+.nav-inner{max-width:1320px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-ico{width:44px;height:44px;background:linear-gradient(135deg,var(--sage-dark),var(--sage));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 16px rgba(77,122,82,.3);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 4px 16px rgba(77,122,82,.3)}50%{box-shadow:0 4px 28px rgba(77,122,82,.55)}}
+.logo-txt{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--black)}
+.logo-txt span{color:var(--sage-dark)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text);font-size:14px;font-weight:500;position:relative;padding:4px 0;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--sage);transition:width .3s;border-radius:2px}
+.nav-links a:hover{color:var(--sage-dark)}.nav-links a:hover::after{width:100%}
+.nav-r{display:flex;align-items:center;gap:12px}
+.srch{display:flex;align-items:center;background:var(--sage-pale);border:1px solid var(--border);border-radius:28px;padding:7px 16px;gap:8px;transition:all .3s}
+.srch:focus-within{background:#fff;border-color:var(--sage);box-shadow:0 0 0 3px rgba(122,158,126,.13)}
+.srch input{border:none;background:none;outline:none;font-family:'Outfit',sans-serif;font-size:13px;width:165px;color:var(--text)}
+.ib{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;transition:all .25s;position:relative;flex-shrink:0}
+.ib:hover{background:var(--sage-dark);border-color:var(--sage-dark)}.ib:hover svg{stroke:#fff}
+.bdg{position:absolute;top:-5px;right:-5px;background:var(--sage-dark);color:#fff;font-size:10px;font-weight:700;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--white)}
+.btn-adm{background:var(--black);color:#fff;border:none;padding:9px 20px;border-radius:24px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .25s}
+.btn-adm:hover{background:var(--sage-dark);transform:translateY(-1px)}
+/* HERO */
+.hero{min-height:100vh;background:#0c1a0f;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.h-canvas{position:absolute;inset:0;z-index:0}
+.particle{position:absolute;border-radius:50%;opacity:0;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.55}90%{opacity:.35}100%{transform:translateY(-10vh) scale(1.3);opacity:0}}
+.rings-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(122,158,126,.13);animation:rPulse 4s ease-in-out infinite}
+@keyframes rPulse{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.06);opacity:.75}}
+.h-content{position:relative;z-index:10;text-align:center;padding:40px 24px;max-width:880px;animation:fadeUp .9s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(122,158,126,.14);border:1px solid rgba(122,158,126,.28);color:var(--sage-light);padding:7px 20px;border-radius:24px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px;animation:fadeUp .9s .15s both}
+.h-content h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,8vw,96px);line-height:.95;color:#fff;font-weight:900;margin-bottom:26px;animation:fadeUp .9s .25s both}
+.h-content h1 em{display:block;color:var(--sage-light);font-style:italic}
+.h-content h1 small{display:block;font-size:clamp(20px,3vw,40px);color:rgba(255,255,255,.45);font-weight:400;margin-top:10px;font-style:normal}
+.h-desc{color:rgba(255,255,255,.62);font-size:17px;line-height:1.7;max-width:520px;margin:0 auto 40px;animation:fadeUp .9s .35s both}
+.h-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .45s both}
+.btn-hp{background:var(--sage);color:#fff;border:none;padding:15px 36px;border-radius:10px;font-family:'Outfit',sans-serif;font-weight:600;font-size:16px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.btn-hp::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--sage-dark),var(--sage));opacity:0;transition:opacity .3s}
+.btn-hp:hover::before{opacity:1}.btn-hp:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(122,158,126,.4)}
+.btn-hp span{position:relative;z-index:1}
+.btn-ho{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.32);padding:15px 36px;border-radius:10px;font-family:'Outfit',sans-serif;font-weight:500;font-size:16px;cursor:pointer;transition:all .3s}
+.btn-ho:hover{border-color:#fff;background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.h-stats{display:flex;gap:52px;justify-content:center;margin-top:64px;animation:fadeUp .9s .55s both}
+.hs-num{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;color:var(--sage-light);display:block;line-height:1}
+.hs-lbl{font-size:12px;color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:.8px;margin-top:6px}
+.scroll-ind{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10;animation:fadeUp 1s .8s both}
+.sl{width:1px;height:56px;background:linear-gradient(to bottom,rgba(122,158,126,.8),transparent);animation:sLine 2s ease-in-out infinite}
+@keyframes sLine{0%,100%{transform:scaleY(1);opacity:.8}50%{transform:scaleY(.45);opacity:.25}}
+.st{font-size:10px;color:rgba(255,255,255,.38);letter-spacing:2px;text-transform:uppercase}
+/* MARQUEE */
+.mq{background:var(--sage-dark);padding:13px 0;overflow:hidden}
+.mq-track{display:flex;width:max-content;animation:mq 24s linear infinite}
+.mq-track:hover{animation-play-state:paused}
+.mi{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.88);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;padding:0 32px;display:flex;align-items:center;gap:20px}
+.mi::after{content:'◆';opacity:.38;font-size:7px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* SECTION */
+.sec{max-width:1320px;margin:auto;padding:90px 28px}
+.sl-lbl{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sl-lbl::before{content:'';width:26px;height:2px;background:var(--sage);display:inline-block}
+.sl-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,50px);font-weight:700;color:var(--black);line-height:1.15;margin-bottom:14px}
+.sl-sub{color:var(--muted);font-size:16px;line-height:1.6;max-width:500px}
+/* CATEGORIES */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+.cc{background:#fff;border-radius:24px;padding:38px 28px;text-align:center;cursor:pointer;border:2px solid transparent;transition:all .35s cubic-bezier(.4,0,.2,1);box-shadow:0 2px 14px rgba(17,23,20,.05);position:relative;overflow:hidden}
+.cc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--sage-pale),transparent);opacity:0;transition:opacity .35s}
+.cc:hover::before,.cc.on::before{opacity:1}
+.cc:hover,.cc.on{border-color:var(--sage);transform:translateY(-8px);box-shadow:0 24px 52px rgba(122,158,126,.18)}
+.cc-em{font-size:52px;margin-bottom:18px;display:block;transition:transform .35s}
+.cc:hover .cc-em{transform:scale(1.15) rotate(-5deg)}
+.cc-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--black);margin-bottom:8px}
+.cc-desc{font-size:13.5px;color:var(--muted);line-height:1.6}
+.cc-cnt{margin-top:14px;display:inline-block;background:var(--sage-pale);color:var(--sage-dark);padding:4px 14px;border-radius:16px;font-size:12px;font-weight:600}
+/* PRODUCTS */
+.prods-bg{background:var(--sage-pale);padding:90px 0}
+.prods-in{max-width:1320px;margin:auto;padding:0 28px}
+.phead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:20px}
+.frow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ft{padding:8px 22px;border-radius:28px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:500;cursor:pointer;transition:all .25s;color:var(--text)}
+.ft:hover,.ft.on{background:var(--sage-dark);color:#fff;border-color:var(--sage-dark)}
+.ss{padding:9px 18px;border:1.5px solid var(--border);border-radius:10px;font-family:'Outfit',sans-serif;font-size:13px;background:#fff;cursor:pointer;outline:none;color:var(--text)}
+.ss:focus{border-color:var(--sage)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pc{background:#fff;border-radius:20px;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1);box-shadow:0 2px 12px rgba(17,23,20,.05);position:relative}
+.pc:hover{transform:translateY(-8px);box-shadow:0 24px 52px rgba(17,23,20,.14)}
+.pc-img{aspect-ratio:1;background:linear-gradient(135deg,var(--sage-pale),#fff);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.pc-img .em{font-size:72px;transition:transform .35s;filter:drop-shadow(0 6px 16px rgba(0,0,0,.1))}
+.pc:hover .pc-img img,.pc:hover .em{transform:scale(1.08)}
+.pbadge{position:absolute;top:13px;left:13px;padding:4px 12px;border-radius:7px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;z-index:2}
+.nb{background:var(--sage-dark);color:#fff}.sb{background:#c0392b;color:#fff}.hb{background:#e67e22;color:#fff}
+.pw{position:absolute;top:13px;right:13px;width:36px;height:36px;border-radius:50%;background:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.12);transition:all .25s;z-index:2}
+.pw:hover{background:var(--red);transform:scale(1.1)}
+.pc-body{padding:18px}
+.pn{font-weight:600;font-size:15px;color:var(--black);margin-bottom:5px;line-height:1.35}
+.pm{font-size:12px;color:var(--muted);margin-bottom:10px}
+.ps{display:flex;align-items:center;gap:3px;margin-bottom:12px}
+.st{color:#c8941a;font-size:13px}.sc{font-size:11px;color:var(--muted);margin-left:4px}
+.pr{display:flex;align-items:center;justify-content:space-between}
+.pp{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--sage-dark)}
+.po{font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:6px}
+.ab{background:var(--sage-dark);color:#fff;border:none;padding:9px 16px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:6px}
+.ab:hover{background:var(--black);transform:scale(1.05)}
+.eg{grid-column:1/-1;text-align:center;padding:80px 24px;color:var(--muted)}
+.sm-wrap{text-align:center;margin-top:48px}
+.btn-g{background:var(--sage-dark);color:#fff;border:none;padding:14px 40px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .3s}
+.btn-g:hover{background:var(--black);transform:translateY(-2px);box-shadow:0 10px 28px rgba(77,122,82,.35)}
+/* BANNER */
+.ban{background:var(--black-soft);padding:90px 0;overflow:hidden;position:relative}
+.ban::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(122,158,126,.1),transparent 70%);pointer-events:none}
+.ban-in{max-width:1320px;margin:auto;padding:0 28px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.ban-in .sl-lbl{color:var(--sage-light)}.ban-in .sl-title{color:#fff}
+.ban-in p{color:rgba(255,255,255,.58);font-size:16px;line-height:1.75;margin-bottom:36px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.feat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px;transition:all .3s}
+.feat:hover{background:rgba(122,158,126,.1);border-color:rgba(122,158,126,.28);transform:translateY(-4px)}
+.fi{font-size:28px;margin-bottom:10px}
+.ft2{font-weight:600;font-size:14px;color:#fff;margin-bottom:4px}.fd{font-size:12px;color:rgba(255,255,255,.42);line-height:1.5}
+.bv{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bvc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:20px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:66px;transition:all .4s}
+.bvc:hover{background:rgba(122,158,126,.12);border-color:rgba(122,158,126,.32);transform:scale(1.05) rotate(-3deg)}
+.bvc:nth-child(even){margin-top:28px}
+/* REVIEWS */
+.rev-bg{background:#fff;padding:90px 0}
+.rev-in{max-width:1320px;margin:auto;padding:0 28px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.rc{background:var(--sage-pale);border:1px solid var(--border);border-radius:20px;padding:30px;transition:all .3s;position:relative;overflow:hidden}
+.rc::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--sage);transform:scaleY(0);transition:transform .35s;transform-origin:top}
+.rc:hover::before{transform:scaleY(1)}.rc:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(122,158,126,.15)}
+.rs{display:flex;gap:3px;margin-bottom:16px;font-size:18px;color:#c8941a}
+.rt{font-size:14.5px;line-height:1.75;color:var(--text);margin-bottom:22px;font-style:italic}
+.rv{display:flex;align-items:center;gap:12px}
+.rav{width:44px;height:44px;border-radius:50%;background:var(--sage-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0}
+.rn{font-weight:600;font-size:14px;color:var(--black)}.rl{font-size:12px;color:var(--muted);margin-top:2px}
+/* NEWSLETTER */
+.nl{background:linear-gradient(135deg,var(--sage-dark) 0%,#2d5e32 100%);padding:64px 0}
+.nl-in{max-width:580px;margin:auto;padding:0 28px;text-align:center}
+.nl h2{font-family:'Cormorant Garamond',serif;font-size:38px;color:#fff;font-weight:700;margin-bottom:12px}
+.nl p{color:rgba(255,255,255,.72);font-size:15px;margin-bottom:32px}
+.nl-form{display:flex;gap:10px;max-width:460px;margin:auto}
+.nl-inp{flex:1;padding:14px 20px;border:none;border-radius:9px;font-family:'Outfit',sans-serif;font-size:14px;outline:none}
+.nl-btn{background:var(--black);color:#fff;border:none;padding:14px 28px;border-radius:9px;font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:all .25s;white-space:nowrap}
+.nl-btn:hover{background:#1e2820;transform:translateY(-1px)}
+/* CONTACT */
+.cont{background:var(--black);padding:90px 0 0}
+.cont-in{max-width:1320px;margin:auto;padding:0 28px 56px}
+.cgrid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:56px;margin-bottom:56px;border-bottom:1px solid rgba(255,255,255,.09);padding-bottom:56px}
+.bl-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#fff}
+.bl-name span{color:var(--sage-light)}
+.bdesc{color:rgba(255,255,255,.52);font-size:14.5px;line-height:1.75;margin:18px 0 28px}
+.cds{display:flex;flex-direction:column;gap:14px}
+.cdi{display:flex;align-items:flex-start;gap:12px;color:rgba(255,255,255,.68);font-size:14px;line-height:1.55}
+.cdi-ico{font-size:18px;flex-shrink:0;margin-top:1px}
+.cdi a{color:var(--sage-light);text-decoration:none;transition:color .2s}.cdi a:hover{color:#fff}
+.fc h4{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:22px}
+.fl{list-style:none;display:flex;flex-direction:column;gap:12px}
+.fl a{color:rgba(255,255,255,.52);text-decoration:none;font-size:14px;transition:all .2s;display:flex;align-items:center;gap:8px}
+.fl a::before{content:'→';opacity:0;transform:translateX(-6px);transition:all .25s;color:var(--sage-light)}
+.fl a:hover{color:var(--sage-light);padding-left:6px}.fl a:hover::before{opacity:1;transform:translateX(0)}
+.fbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:26px;color:rgba(255,255,255,.32);font-size:13px}
+.pay{display:flex;gap:10px;font-size:24px}
+.socs{display:flex;gap:10px}
+.sb2{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all .25s}
+.sb2:hover{background:var(--sage-dark);border-color:var(--sage-dark);transform:scale(1.1)}
+/* PANELS */
+.overlay{position:fixed;inset:0;background:rgba(17,23,20,.55);z-index:600;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}
+.overlay.on{opacity:1;pointer-events:all}
+.sp{position:fixed;top:0;right:-480px;width:460px;max-width:100vw;height:100vh;background:#fff;z-index:700;transition:right .38s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-12px 0 48px rgba(17,23,20,.18)}
+.sp.on{right:0}
+.sph{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.spt{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--black)}
+.spc{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--border);background:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.spc:hover{background:var(--black);color:#fff;border-color:var(--black)}
+.spb{flex:1;overflow-y:auto;padding:22px 28px}
+.ci{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);animation:fadeUp .3s ease}
+.ci-img{width:76px;height:76px;background:var(--sage-pale);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0;overflow:hidden}
+.ci-img img{width:100%;height:100%;object-fit:cover}
+.ci-info{flex:1}.ci-n{font-weight:600;font-size:14px;color:var(--black);margin-bottom:4px;line-height:1.35}
+.ci-m{font-size:12px;color:var(--muted);margin-bottom:10px}
+.qr{display:flex;align-items:center;gap:12px}
+.qb{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border);background:none;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:all .2s;font-weight:600}
+.qb:hover{background:var(--sage-dark);color:#fff;border-color:var(--sage-dark)}
+.qn{font-weight:700;font-size:15px;min-width:24px;text-align:center}
+.ci-p{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--sage-dark)}
+.ci-d{background:none;border:none;cursor:pointer;color:var(--muted);font-size:18px;transition:color .2s;padding:4px}
+.ci-d:hover{color:var(--red)}
+.ecw{text-align:center;padding:64px 24px}
+.spf{padding:24px 28px;border-top:1px solid var(--border)}
+.csum{margin-bottom:18px}
+.sr{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+.sr.tot{font-size:17px;font-weight:700;color:var(--black);margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.sr.tot .amt{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--sage-dark)}
+.btn-co{width:100%;background:var(--black);color:#fff;border:none;padding:16px;border-radius:11px;font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;cursor:pointer;transition:all .3s;margin-bottom:10px}
+.btn-co:hover{background:var(--sage-dark);transform:translateY(-2px);box-shadow:0 10px 28px rgba(77,122,82,.35)}
+.btn-cs{width:100%;background:none;color:var(--text);border:1.5px solid var(--border);padding:12px;border-radius:11px;font-family:'Outfit',sans-serif;font-weight:500;font-size:14px;cursor:pointer;transition:all .25s}
+.btn-cs:hover{border-color:var(--sage)}
+/* WISH PANEL */
+.wsp{position:fixed;top:0;left:-480px;width:460px;max-width:100vw;height:100vh;background:#fff;z-index:700;transition:left .38s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:12px 0 48px rgba(17,23,20,.18)}
+.wsp.on{left:0}
+/* MODAL */
+.mw{position:fixed;inset:0;background:rgba(17,23,20,.65);z-index:800;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px)}
+.mw.on{opacity:1;pointer-events:all}
+.md{background:#fff;border-radius:24px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;animation:mPop .35s cubic-bezier(.4,0,.2,1)}
+@keyframes mPop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mh{padding:28px 32px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.mt2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700}.mb{padding:28px 32px}
+.fg{margin-bottom:20px}
+.fl2{font-size:13px;font-weight:600;color:var(--text);margin-bottom:7px;display:block;letter-spacing:.3px}
+.fi2{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;font-family:'Outfit',sans-serif;font-size:14px;outline:none;transition:all .25s;color:var(--text);background:#fff}
+.fi2:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(122,158,126,.12)}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.osm{background:var(--sage-pale);border-radius:14px;padding:18px;margin-bottom:20px}
+.osmt{font-weight:600;font-size:14px;color:var(--black);margin-bottom:12px}
+.osmr{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.osmt2{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:var(--black);border-top:1px solid var(--border);padding-top:10px;margin-top:6px}
+.btn-pl{width:100%;background:var(--sage-dark);color:#fff;border:none;padding:16px;border-radius:11px;font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;cursor:pointer;transition:all .3s;margin-top:8px}
+.btn-pl:hover{background:var(--black);transform:translateY(-2px)}
+/* ADMIN */
+.amd{max-width:620px}
+.atabs{display:flex;background:var(--sage-pale);border-radius:12px;padding:4px;margin-bottom:24px}
+.at{flex:1;padding:10px;border-radius:9px;border:none;background:none;font-family:'Outfit',sans-serif;font-weight:500;font-size:14px;cursor:pointer;transition:all .25s;color:var(--muted)}
+.at.on{background:#fff;color:var(--sage-dark);font-weight:600;box-shadow:0 2px 8px rgba(17,23,20,.08)}
+.apl{display:flex;flex-direction:column;gap:14px;max-height:380px;overflow-y:auto}
+.apr{display:flex;align-items:center;gap:14px;background:var(--sage-pale);border-radius:14px;padding:14px;transition:all .25s}
+.apr:hover{background:#deeede}
+.ai{width:56px;height:56px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden}
+.ai img{width:100%;height:100%;object-fit:cover}
+.an2{font-weight:600;font-size:14px;color:var(--black)}.ap2{font-size:13px;color:var(--sage-dark);font-weight:600}
+.ac{font-size:11px;color:var(--muted);background:#fff;padding:2px 8px;border-radius:6px;display:inline-block;margin-top:3px}
+.adl{background:none;border:none;cursor:pointer;color:var(--muted);font-size:19px;transition:color .2s;padding:4px}
+.adl:hover{color:var(--red)}
+.iuw{border:2px dashed var(--border);border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:all .3s;background:var(--sage-pale)}
+.iuw:hover{border-color:var(--sage);background:#deeede}
+.iuw input{display:none}
+.ipv{max-height:140px;border-radius:10px;margin-top:12px;object-fit:contain}
+/* SUCCESS */
+.sw{text-align:center;padding:48px 32px}
+.sico{font-size:80px;animation:sBounce .6s cubic-bezier(.36,.07,.19,.97)}
+@keyframes sBounce{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+/* TOAST */
+.toast{position:fixed;bottom:32px;right:32px;background:var(--black-soft);color:#fff;padding:14px 22px;border-radius:12px;font-size:14px;font-weight:500;z-index:900;transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:10px;max-width:320px;box-shadow:0 8px 28px rgba(17,23,20,.25)}
+.toast.on{transform:translateY(0);opacity:1}
+.tbar{position:absolute;bottom:0;left:0;height:3px;background:var(--sage);border-radius:0 0 12px 12px;animation:tbar 2.8s linear}
+@keyframes tbar{from{width:100%}to{width:0}}
+/* RESPONSIVE */
+@media(max-width:1024px){.pgrid{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.ban-in{grid-template-columns:1fr;gap:40px}.cgrid{grid-template-columns:1fr 1fr;gap:40px}}
+@media(max-width:768px){.nav-links{display:none}.h-content h1{font-size:52px}.pgrid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:1fr 1fr}.h-stats{gap:28px}.rgrid{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.nl-form{flex-direction:column}.fr2{grid-template-columns:1fr}.bv{display:none}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="cring"></div>
+<div class="toast" id="toast"><span id="tmsg"></span><div class="tbar" id="tbar"></div></div>
+
+<!-- CART -->
+<div class="overlay" id="cOvl" onclick="closeCart()"></div>
+<div class="sp" id="cPanel">
+  <div class="sph"><div class="spt">Shopping Cart 🛒</div><button class="spc" onclick="closeCart()">✕</button></div>
+  <div class="spb" id="cBody"></div>
+  <div class="spf" id="cFoot" style="display:none">
+    <div class="csum">
+      <div class="sr"><span>Subtotal</span><span id="cSub">₹0</span></div>
+      <div class="sr"><span>Delivery</span><span style="color:var(--sage-dark)">FREE</span></div>
+      <div class="sr tot"><span>Total</span><span class="amt" id="cTot">₹0</span></div>
+    </div>
+    <button class="btn-co" onclick="openCheckout()">Proceed to Checkout →</button>
+    <button class="btn-cs" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- WISHLIST -->
+<div class="overlay" id="wOvl" onclick="closeWish()"></div>
+<div class="wsp" id="wPanel">
+  <div class="sph"><div class="spt">Wishlist 💚</div><button class="spc" onclick="closeWish()">✕</button></div>
+  <div class="spb" id="wBody"></div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="mw" id="coModal">
+  <div class="md"><div class="mh"><div class="mt2">Checkout</div><button class="spc" onclick="closeCheckout()">✕</button></div><div class="mb" id="coBody"></div></div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="mw" id="adModal">
+  <div class="md amd">
+    <div class="mh"><div class="mt2">⚙️ Admin Panel</div><button class="spc" onclick="document.getElementById('adModal').classList.remove('on')">✕</button></div>
+    <div class="mb">
+      <div class="atabs">
+        <button class="at on" onclick="adTab('add',this)">Add Product</button>
+        <button class="at" onclick="adTab('manage',this)">Manage Products</button>
+      </div>
+      <div id="adAdd">
+        <div class="iuw" onclick="document.getElementById('imgF').click()">
+          <div style="font-size:32px;margin-bottom:8px">📷</div>
+          <div style="font-size:14px;font-weight:600;color:var(--sage-dark)">Click to upload product image</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">JPG, PNG — up to 5MB</div>
+          <input type="file" id="imgF" accept="image/*" onchange="prevImg(event)">
+          <img id="imgPv" class="ipv" style="display:none">
+        </div>
+        <div style="margin-top:20px">
+          <div class="fg"><label class="fl2">Product Name *</label><input class="fi2" id="ap-n" placeholder="e.g. Premium Glass Bowl Set"></div>
+          <div class="fr2">
+            <div class="fg"><label class="fl2">Category *</label>
+              <select class="fi2" id="ap-c"><option value="">Select</option><option value="glassware">Glassware</option><option value="stainless">Stainless Steel</option><option value="plastic">Plastic</option></select>
+            </div>
+            <div class="fg"><label class="fl2">Badge</label>
+              <select class="fi2" id="ap-b"><option value="">None</option><option value="new">New</option><option value="sale">Sale</option><option value="hot">Hot</option></select>
+            </div>
+          </div>
+          <div class="fr2">
+            <div class="fg"><label class="fl2">Price (₹) *</label><input class="fi2" id="ap-p" type="number" placeholder="499"></div>
+            <div class="fg"><label class="fl2">Old Price (₹)</label><input class="fi2" id="ap-o" type="number" placeholder="699"></div>
+          </div>
+          <div class="fg"><label class="fl2">Description / Variant</label><input class="fi2" id="ap-d" placeholder="e.g. Set of 6 · Borosilicate Glass"></div>
+          <div class="fr2">
+            <div class="fg"><label class="fl2">Rating (1–5)</label><input class="fi2" id="ap-s" type="number" min="1" max="5" value="5"></div>
+            <div class="fg"><label class="fl2">Review count</label><input class="fi2" id="ap-r" type="number" placeholder="24"></div>
+          </div>
+          <button class="btn-pl" onclick="addProd()">+ Add Product to Store</button>
+        </div>
+      </div>
+      <div id="adManage" style="display:none"><div class="apl" id="adList"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">🚚 Free delivery above <span>₹999</span> &nbsp;|&nbsp; 📞 <span>9443205900</span> &nbsp;|&nbsp; ✉️ phoenix.enterprises2k25@gmail.com</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-ico">🔥</div>
+      <div class="logo-txt">Phoenix <span>Enterprises</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#cats">Categories</a></li>
+      <li><a href="#prods">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#revs">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-r">
+      <div class="srch">
+        <svg width="14" height="14" fill="none" stroke="var(--muted)" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search products..." id="srchInp" oninput="filterP()">
+      </div>
+      <button class="ib" onclick="openWish()">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="bdg" id="wBdg">0</span>
+      </button>
+      <button class="ib" onclick="openCart()">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="bdg" id="cBdg">0</span>
+      </button>
+      <button class="btn-adm" onclick="document.getElementById('adModal').classList.add('on');renderAdList()">⚙ Admin</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="h-canvas" id="hCvs"></div>
+  <div class="rings-wrap" id="rings"></div>
+  <div class="h-content">
+    <div class="h-badge">✦ Premium Kitchenware — Coimbatore</div>
+    <h1>Phoenix<em>Enterprises</em><small>Where Quality Meets Every Kitchen</small></h1>
+    <p class="h-desc">Glassware, Stainless Steel & Plastic kitchenware — handpicked for every Indian household. Trusted by 10,000+ customers across Tamil Nadu.</p>
+    <div class="h-btns">
+      <button class="btn-hp" onclick="document.getElementById('prods').scrollIntoView({behavior:'smooth'})"><span>🛒 Shop Now</span></button>
+      <button class="btn-ho" onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})">Browse Categories</button>
+    </div>
+    <div class="h-stats">
+      <div><span class="hs-num">250+</span><div class="hs-lbl">Products</div></div>
+      <div><span class="hs-num">3</span><div class="hs-lbl">Categories</div></div>
+      <div><span class="hs-num">1K+</span><div class="hs-lbl">Happy Customers</div></div>
+    </div>
+  </div>
+  <div class="scroll-ind"><div class="st">Scroll</div><div class="sl"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq"><div class="mq-track" id="mqT"></div></div>
+
+<!-- CATEGORIES -->
+<div id="cats"><div class="sec">
+  <div class="sl-lbl">Our Collections</div>
+  <div class="sl-title">Shop by Category</div>
+  <div class="sl-sub">Three carefully curated product lines — Glassware, Stainless Steel, and Plastic.</div>
+  <div class="cats">
+    <div class="cc on" onclick="cFilter('all',this)"><span class="cc-em">🛍️</span><div class="cc-name">All Products</div><div class="cc-desc">Browse our complete collection</div><span class="cc-cnt" id="cc-all">0 items</span></div>
+    <div class="cc" onclick="cFilter('glassware',this)"><span class="cc-em">🥂</span><div class="cc-name">Glassware</div><div class="cc-desc">Crystal clear, elegant & dishwasher safe</div><span class="cc-cnt" id="cc-g">0 items</span></div>
+    <div class="cc" onclick="cFilter('stainless',this)"><span class="cc-em">⚙️</span><div class="cc-name">Stainless Steel</div><div class="cc-desc">Durable, hygienic & timeless steel</div><span class="cc-cnt" id="cc-s">0 items</span></div>
+    <div class="cc" onclick="cFilter('plastic',this)"><span class="cc-em">🎨</span><div class="cc-name">Plastic</div><div class="cc-desc">Colourful, lightweight & BPA-free</div><span class="cc-cnt" id="cc-p">0 items</span></div>
+  </div>
+</div></div>
+
+<!-- PRODUCTS -->
+<div class="prods-bg" id="prods"><div class="prods-in">
+  <div class="phead">
+    <div><div class="sl-lbl">Featured</div><div class="sl-title" style="font-size:38px">Our Products</div></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+      <img src="11.png" alt="Bowl" style="width:150px; display:block; margin:auto;">
+      <select class="ss" onchange="sortP(this.value)">
+        <option value="">Sort: Featured</option>
+        <option value="asc">Price: Low → High</option>
+        <option value="desc">Price: High → Low</option>
+        <option value="name">Name: A–Z</option>
+        <option value="stars">Highest Rated</option>
+      </select>
+      <div class="frow">
+        <button class="ft on" onclick="bFilter('all',this)">All</button>
+        <button class="ft" onclick="bFilter('new',this)">New</button>
+        <button class="ft" onclick="bFilter('sale',this)">Sale</button>
+        <button class="ft" onclick="bFilter('hot',this)">Best Sellers</button>
+      </div>
+    </div>
+  </div>
+  <div class="pgrid" id="pg"></div>
+  <div class="sm-wrap"><button class="btn-g" id="smBtn" onclick="showMore()">Load More</button></div>
+</div></div>
+
+<!-- BANNER -->
+<div class="ban" id="about"><div class="ban-in">
+  <div>
+    <div class="sl-lbl" style="color:var(--sage-light)">Why Choose Us</div>
+    <div class="sl-title" style="color:#fff">Quality You Can Always Trust</div>
+    <p>Phoenix Enterprises, Coimbatore has been delivering premium kitchenware with a promise of quality, safety, and customer satisfaction. Every product is carefully sourced.</p>
+    <div class="feats">
+      <div class="feat"><div class="fi">🏆</div><div class="ft2">Premium Quality</div><div class="fd">BIS certified & food-safe materials</div></div>
+      <div class="feat"><div class="fi">🚚</div><div class="ft2">Fast Delivery</div><div class="fd">Pan India shipping, free above ₹999</div></div>
+      <div class="feat"><div class="fi">🔄</div><div class="ft2">Easy Returns</div><div class="fd">7-day hassle-free return policy</div></div>
+      <div class="feat"><div class="fi">💬</div><div class="ft2">Expert Support</div><div class="fd">Call us: 9443205900 anytime</div></div>
+    </div>
+  </div>
+  <div class="bv">
+    <div class="bvc">🥂</div><div class="bvc">⚙️</div>
+    <div class="bvc">🎨</div><div class="bvc">🍽️</div>
+  </div>
+</div></div>
+
+<!-- REVIEWS -->
+<div class="rev-bg" id="revs"><div class="rev-in">
+  <div class="sl-lbl">Customer Love</div>
+  <div class="sl-title">What Our Customers Say</div>
+  <div class="rgrid">
+    <div class="rc"><div class="rs">★★★★★</div><div class="rt">The glassware set is absolutely stunning — quality that surpassed my expectations. Super fast delivery to Coimbatore. Highly recommend!</div><div class="rv"><div class="rav">P</div><div><div class="rn">Priya Sundaram</div><div class="rl">📍 Coimbatore</div></div></div></div>
+    <div class="rc"><div class="rs">★★★★★</div><div class="rt">Best stainless steel containers I've bought. Two years of daily use and zero scratches. Phoenix Enterprises is my permanent go-to store!</div><div class="rv"><div class="rav">R</div><div><div class="rn">Ramesh Kumar</div><div class="rl">📍 Chennai</div></div></div></div>
+    <div class="rc"><div class="rs">★★★★☆</div><div class="rt">Love the plastic containers — BPA-free and such vibrant colours! Great products at genuinely reasonable prices. Will order again soon.</div><div class="rv"><div class="rav">A</div><div><div class="rn">Anitha Raj</div><div class="rl">📍 Tirupur</div></div></div></div>
+  </div>
+</div></div>
+
+<!-- NEWSLETTER -->
+<div class="nl"><div class="nl-in">
+  <h2>Stay Updated 🔥</h2>
+  <p>Get exclusive deals, new arrivals and seasonal offers straight to your inbox.</p>
+  <div class="nl-form">
+    <input type="email" class="nl-inp" placeholder="Enter your email address...">
+    <button class="nl-btn" onclick="showToast('🎉 Subscribed! Welcome to Phoenix Enterprises.')">Subscribe</button>
+  </div>
+</div></div>
+
+<!-- CONTACT / FOOTER -->
+<div class="cont" id="contact"><div class="cont-in">
+  <div class="cgrid">
+    <div>
+      <div class="bl-name">Phoenix <span>Enterprises</span></div>
+      <p class="bdesc">Bringing premium kitchenware to every household — from Coimbatore to every corner of India. Quality, trust, and service you can always count on.</p>
+      <div class="cds">
+        <div class="cdi"><span class="cdi-ico">📍</span><span>No.46, 1/2, Subramaniya Udayar Street, South Zone, Telugupalayam,<br>Coimbatore – 641039, Tamil Nadu</span></div>
+        <div class="cdi"><span class="cdi-ico">📞</span><span><a href="tel:9443205900">9443205900</a></span></div>
+        <div class="cdi"><span class="cdi-ico">✉️</span><span><a href="mailto:phoenix.enterprises2k25@gmail.com">phoenix.enterprises2k25@gmail.com</a></span></div>
+        <div class="cdi"><span class="cdi-ico">🕐</span><span>Mon–Sat: 9:00 AM – 7:00 PM &nbsp;|&nbsp; Sunday: 10:00 AM – 5:00 PM</span></div>
+      </div>
+      <div class="socs" style="margin-top:24px">
+        <div class="sb2" onclick="showToast('Facebook coming soon!')">📘</div>
+        <div class="sb2" onclick="showToast('Instagram coming soon!')">📸</div>
+        <div class="sb2" onclick="showToast('WhatsApp: 9443205900')">💬</div>
+        <div class="sb2" onclick="showToast('YouTube coming soon!')">▶️</div>
+      </div>
+    </div>
+    <div class="fc">
+      <h4>Quick Links</h4>
+      <ul class="fl">
+        <li><a href="#">Home</a></li>
+        <li><a href="#cats">Categories</a></li>
+        <li><a href="#prods">Products</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Customer Service</h4>
+      <ul class="fl">
+        <li><a href="#" onclick="showToast('Track order: call 9443205900')">Track My Order</a></li>
+        <li><a href="#" onclick="showToast('7-day hassle-free returns!')">Returns Policy</a></li>
+        <li><a href="#" onclick="showToast('Free delivery above ₹999!')">Shipping Info</a></li>
+        <li><a href="#" onclick="showToast('Wholesale: phoenix.enterprises2k25@gmail.com')">Wholesale Enquiry</a></li>
+        <li><a href="#" onclick="showToast('For queries, call 9443205900')">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <div>© 2025 Phoenix Enterprises, Coimbatore – 641039. All rights reserved.</div>
+    <div class="pay" title="Accepted payment methods">💳 🏦 📱 💵</div>
+  </div>
+</div></div>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),cring=document.getElementById('cring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{cring.style.left=e.clientX+'px';cring.style.top=e.clientY+'px';},60);
+});
+document.querySelectorAll('a,button,.pc,.cc,.ib,.sb2').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('hov');cring.classList.add('hov');});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('hov');cring.classList.remove('hov');});
+});
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+
+// HERO PARTICLES
+(function(){
+  const bg=document.getElementById('hCvs');
+  const clrs=['rgba(122,158,126,.5)','rgba(168,197,172,.4)','rgba(77,122,82,.4)','rgba(255,255,255,.14)','rgba(200,224,202,.32)'];
+  for(let i=0;i<60;i++){
+    const p=document.createElement('div');p.className='particle';
+    const s=Math.random()*8+3;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${clrs[Math.floor(Math.random()*clrs.length)]};animation-duration:${Math.random()*14+8}s;animation-delay:${Math.random()*-18}s;filter:blur(${Math.random()*2}px)`;
+    bg.appendChild(p);
+  }
+  const rw=document.getElementById('rings');
+  [260,460,660,880].forEach((r,i)=>{
+    const el=document.createElement('div');el.className='ring';
+    el.style.cssText=`width:${r}px;height:${r}px;animation-delay:${i*.9}s;animation-duration:${4+i*.8}s`;
+    rw.appendChild(el);
+  });
+})();
+
+// MARQUEE
+const mItems=['Free Delivery Above ₹999','Glassware Collection','Stainless Steel Series','Vibrant Plastic Range','Phoenix Enterprises','Coimbatore, Tamil Nadu','Premium Quality Products','Call: 9443205900','South Zone, Telugupalayam'];
+const mqT=document.getElementById('mqT');
+[...mItems,...mItems].forEach(t=>{const s=document.createElement('span');s.className='mi';s.textContent=t;mqT.appendChild(s);});
+
+// DATA
+let prods=[
+  {id:1,name:'Chrissa Gold Line Bowl',desc:'300 ml, 6 pcs',price:745,old:899,cat:'glassware',badge:'hot',stars:5,reviews:124,img:'Images/11.png'},
+  {id:2,name:'Luciana Gold Line Bowl',desc:'300 ml, 6 pcs',price:745,old:899,cat:'glassware',badge:'new',stars:5,reviews:89,img:'Images/12.png'},
+  {id:3,name:'Kira Gold Line Bowl',desc:'300 ml, 6 pcs',price:745,old:899,cat:'glassware',badge:'hot',stars:4,reviews:213,img:'Images/13.png'},
+  {id:4,name:'Elsie Grey Cup & Saucer',desc:'Cup - 165 ml, Plate - 14 cm, 12 pcs/set, 6 sets ',price:1575,old:1899,cat:'glassware',badge:'',stars:5,reviews:67,img:'Images/14.png'},
+  {id:5,name:'Fern Duo Dispenser',desc:'5600 ML, 2 pcs',price:2995,old:3299,cat:'glassware',badge:'sale',stars:4,reviews:156,img:'Images/15.png'},
+  {id:6,name:'Idly Cooker',desc:'3 PLATES',price:1590,old:1799,cat:'stainless',badge:'new',stars:4,reviews:98,img:'Images/22.png'},
+  {id:7,name:'Puttu Maker Candel',desc:'Master Carton : 25',price:580,old:780,cat:'stainless',badge:'sale',stars:5,reviews:45,img:'Images/23.png'},
+  {id:8,name:'Puttu Maker Chiratta Puttu',desc:'Master Carton : 25',price:378,old:450,cat:'stainless',badge:'hot',stars:5,reviews:178,img:'Images/24.png'},
+  {id:9,name:'Skillet Omlet Pan 6"',desc:'Master Carton : 10',price:1050,old:1199,cat:'stainless',badge:'new',stars:4,reviews:28,img:'Images/25.png'},
+  {id:10,name:'Katori',desc:'Small',price:113,old:149,cat:'stainless',badge:'hot',stars:3,reviews:77,img:'Images/26.png'},
+  {id:11,name:'Blaze PET Water Bottle',desc:'1 l/ 1 pc',price:118,old:138,cat:'plastic',badge:'sale',stars:4,reviews:18,img:'Images/33.png'},
+  {id:12,name:'Elite PET Water Bottle',desc:'500 ml/ 1pc',price:63,old:75,cat:'plastic',badge:'sale',stars:5,reviews:15,img:'Images/34.png'},
+  {id:13,name:'Sprinkle Bucket',desc:'',price:550,old:599,cat:'plastic',badge:'hot',stars:4,reviews:42,img:'Images/35.png'},
+  {id:14,name:'Sprinkle Stool',desc:'',price:416,old:449,cat:'plastic',badge:'new',stars:5,reviews:10,img:'Images/36.png'},
+  {id:15,name:'Celltone Silver',desc:'',price:210,old:249,cat:'plastic',badge:'hot',stars:4,reviews:98,img:'Images/37.png'},
+];
+let nextId=16,cart=[],wish=[],dcnt=15,aCat='all',aBdg='all',aSort='',aSrch='';
+
+function getFilt(){
+  let p=[...prods];
+  if(aCat!=='all')p=p.filter(x=>x.cat===aCat);
+  if(aBdg!=='all')p=p.filter(x=>x.badge===aBdg);
+  if(aSrch)p=p.filter(x=>x.name.toLowerCase().includes(aSrch.toLowerCase())||x.desc.toLowerCase().includes(aSrch.toLowerCase()));
+  if(aSort==='asc')p.sort((a,b)=>a.price-b.price);
+  if(aSort==='desc')p.sort((a,b)=>b.price-a.price);
+  if(aSort==='name')p.sort((a,b)=>a.name.localeCompare(b.name));
+  if(aSort==='stars')p.sort((a,b)=>b.stars-a.stars);
+  return p;
+}
+function renderP(){
+  const grid=document.getElementById('pg'),all=getFilt(),show=all.slice(0,dcnt);
+  document.getElementById('smBtn').style.display=all.length>dcnt?'inline-block':'none';
+  updCounts();
+  if(!show.length){grid.innerHTML=`<div class="eg"><div style="font-size:72px;margin-bottom:18px">🔍</div><h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:8px">No products found</h3><p>Try a different search or filter</p></div>`;return;}
+  grid.innerHTML=show.map(p=>{
+    const iw=wish.find(w=>w.id===p.id);
+    const stars=Array.from({length:5},(_,i)=>`<span class="st">${i<p.stars?'★':'☆'}</span>`).join('');
+    const bMap={new:'nb New',sale:'sb SALE',hot:'hb 🔥 Hot'};
+    const bH=p.badge&&bMap[p.badge]?`<span class="pbadge ${bMap[p.badge].split(' ')[0]}">${bMap[p.badge].split(' ').slice(1).join(' ')}</span>`:'';
+    const imgH=p.img?`<img src="${p.img}" alt="${p.name}">`:`<div class="em">${p.emoji}</div>`;
+    return `<div class="pc" id="pc${p.id}">
+      <div class="pc-img">${bH}<button class="pw" onclick="toggleW(${p.id})">${iw?'❤️':'🤍'}</button>${imgH}</div>
+      <div class="pc-body">
+        <div class="pn">${p.name}</div><div class="pm">${p.desc}</div>
+        <div class="ps">${stars}<span class="sc">(${p.reviews})</span></div>
+        <div class="pr">
+          <div><span class="pp">₹${p.price.toLocaleString('en-IN')}</span>${p.old?`<span class="po">₹${p.old.toLocaleString('en-IN')}</span>`:''}</div>
+          <button class="ab" onclick="addC(${p.id})">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Add
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function updCounts(){
+  document.getElementById('cc-all').textContent=prods.length+' items';
+  document.getElementById('cc-g').textContent=prods.filter(p=>p.cat==='glassware').length+' items';
+  document.getElementById('cc-s').textContent=prods.filter(p=>p.cat==='stainless').length+' items';
+  document.getElementById('cc-p').textContent=prods.filter(p=>p.cat==='plastic').length+' items';
+}
+function cFilter(c,el){aCat=c;dcnt=8;document.querySelectorAll('.cc').forEach(x=>x.classList.remove('on'));el.classList.add('on');renderP();}
+function bFilter(b,el){aBdg=b;dcnt=8;document.querySelectorAll('.ft').forEach(x=>x.classList.remove('on'));el.classList.add('on');renderP();}
+function sortP(v){aSort=v;renderP();}
+function filterP(){aSrch=document.getElementById('srchInp').value;dcnt=8;renderP();}
+function showMore(){dcnt+=4;renderP();}
+
+// CART
+function addC(id){
+  const p=prods.find(x=>x.id===id),ex=cart.find(c=>c.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+  updCart();showToast(`✓ "${p.name}" added to cart`);
+  const b=document.getElementById('cBdg');b.style.transform='scale(1.6)';setTimeout(()=>b.style.transform='scale(1)',300);
+}
+function remC(id){cart=cart.filter(c=>c.id!==id);updCart();}
+function chgQ(id,d){const c=cart.find(x=>x.id===id);if(!c)return;c.qty+=d;if(c.qty<=0)remC(id);else updCart();}
+function updCart(){
+  const cnt=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cBdg').textContent=cnt;
+  const body=document.getElementById('cBody'),foot=document.getElementById('cFoot');
+  if(!cart.length){body.innerHTML=`<div class="ecw"><div style="font-size:72px;margin-bottom:16px">🛒</div><h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:8px">Cart is empty</h3><p style="color:var(--muted)">Add some products to get started!</p></div>`;foot.style.display='none';}
+  else{
+    foot.style.display='block';
+    body.innerHTML=cart.map(c=>{
+      const ih=c.img?`<img src="${c.img}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`:c.emoji;
+      return `<div class="ci">
+        <div class="ci-img">${ih}</div>
+        <div class="ci-info"><div class="ci-n">${c.name}</div><div class="ci-m">${c.desc}</div>
+          <div class="qr"><button class="qb" onclick="chgQ(${c.id},-1)">−</button><span class="qn">${c.qty}</span><button class="qb" onclick="chgQ(${c.id},1)">+</button></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between">
+          <div class="ci-p">₹${(c.price*c.qty).toLocaleString('en-IN')}</div>
+          <button class="ci-d" onclick="remC(${c.id})">✕</button>
+        </div>
+      </div>`;
+    }).join('');
+    const tot=cart.reduce((s,c)=>s+c.price*c.qty,0);
+    document.getElementById('cSub').textContent='₹'+tot.toLocaleString('en-IN');
+    document.getElementById('cTot').textContent='₹'+tot.toLocaleString('en-IN');
+  }
+}
+function openCart(){document.getElementById('cPanel').classList.add('on');document.getElementById('cOvl').classList.add('on');}
+function closeCart(){document.getElementById('cPanel').classList.remove('on');document.getElementById('cOvl').classList.remove('on');}
+
+// WISHLIST
+function toggleW(id){
+  const p=prods.find(x=>x.id===id),idx=wish.findIndex(w=>w.id===id);
+  if(idx>=0){wish.splice(idx,1);showToast('💔 Removed from wishlist');}
+  else{wish.push(p);showToast('💚 Added to wishlist');}
+  document.getElementById('wBdg').textContent=wish.length;
+  updWish();renderP();
+}
+function updWish(){
+  const body=document.getElementById('wBody');
+  if(!wish.length){body.innerHTML=`<div class="ecw"><div style="font-size:72px;margin-bottom:16px">💚</div><h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:8px">Wishlist is empty</h3><p style="color:var(--muted)">Save items you love here</p></div>`;return;}
+  body.innerHTML=wish.map(p=>{
+    const ih=p.img?`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`:p.emoji;
+    return `<div class="ci">
+      <div class="ci-img">${ih}</div>
+      <div class="ci-info"><div class="ci-n">${p.name}</div><div class="ci-m">${p.desc}</div>
+        <div style="margin-top:10px"><button class="ab" style="font-size:12px;padding:7px 14px" onclick="addC(${p.id});closeWish()">Move to Cart</button></div>
+      </div>
+      <div><button class="ci-d" onclick="toggleW(${p.id})">✕</button></div>
+    </div>`;
+  }).join('');
+}
+function openWish(){document.getElementById('wPanel').classList.add('on');document.getElementById('wOvl').classList.add('on');}
+function closeWish(){document.getElementById('wPanel').classList.remove('on');document.getElementById('wOvl').classList.remove('on');}
+
+// CHECKOUT
+function openCheckout(){
+  closeCart();
+  const tot=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const items=cart.map(c=>`<div class="osmr"><span>${c.name} ×${c.qty}</span><span>₹${(c.price*c.qty).toLocaleString('en-IN')}</span></div>`).join('');
+  document.getElementById('coBody').innerHTML=`
+    <div class="osm"><div class="osmt">📦 Order Summary</div>${items}<div class="osmt2"><span>Total</span><span>₹${tot.toLocaleString('en-IN')}</span></div></div>
+    <div class="fr2">
+      <div class="fg"><label class="fl2">First Name *</label><input class="fi2" id="fn" placeholder="Priya"></div>
+      <div class="fg"><label class="fl2">Last Name *</label><input class="fi2" id="ln" placeholder="Kumar"></div>
+    </div>
+    <div class="fr2">
+      <div class="fg"><label class="fl2">Phone *</label><input class="fi2" id="ph" placeholder="9876543210" type="tel"></div>
+      <div class="fg"><label class="fl2">Email</label><input class="fi2" id="em" placeholder="you@email.com" type="email"></div>
+    </div>
+    <div class="fg"><label class="fl2">Full Address *</label><input class="fi2" id="addr" placeholder="Street, Area, City, Pincode..."></div>
+    <div class="fr2">
+      <div class="fg"><label class="fl2">Pincode *</label><input class="fi2" id="pin" placeholder="641039" type="number"></div>
+      <div class="fg"><label class="fl2">Payment Method</label>
+        <select class="fi2" id="pay"><option>Cash on Delivery</option><option>UPI / GPay</option><option>Net Banking</option><option>Debit / Credit Card</option></select>
+      </div>
+    </div>
+    <button class="btn-pl" onclick="placeOrder()">🔥 Place Order — ₹${tot.toLocaleString('en-IN')}</button>`;
+  document.getElementById('coModal').classList.add('on');
+}
+function closeCheckout(){document.getElementById('coModal').classList.remove('on');}
+function placeOrder(){
+  const fn=document.getElementById('fn').value,addr=document.getElementById('addr').value,ph=document.getElementById('ph').value;
+  if(!fn||!addr||!ph){showToast('⚠️ Please fill all required fields');return;}
+  document.getElementById('coBody').innerHTML=`
+    <div class="sw">
+      <div class="sico">🎉</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:34px;margin:16px 0 10px">Order Placed!</h2>
+      <p style="color:var(--muted);font-size:15px;line-height:1.7">Thank you, <strong>${fn}</strong>!<br>Your order has been received. We'll contact you at <strong>${ph}</strong> to confirm delivery.</p>
+      <div style="margin-top:24px;background:var(--sage-pale);border-radius:14px;padding:18px;font-size:13px;color:var(--muted);line-height:1.8;text-align:left">
+        <strong style="color:var(--black)">Phoenix Enterprises</strong><br>
+        📍 No.46, 1/2, Subramaniya Udayar Street, South Zone, Telugupalayam, Coimbatore – 641039<br>
+        📞 <strong style="color:var(--sage-dark)">9443205900</strong><br>
+        ✉️ <strong style="color:var(--sage-dark)">phoenix.enterprises2k25@gmail.com</strong>
+      </div>
+      <button class="btn-pl" style="margin-top:24px" onclick="closeCheckout();cart=[];updCart()">Continue Shopping</button>
+    </div>`;
+}
+
+// ADMIN
+let adImg='';
+function adTab(tab,el){
+  document.querySelectorAll('.at').forEach(t=>t.classList.remove('on'));el.classList.add('on');
+  document.getElementById('adAdd').style.display=tab==='add'?'block':'none';
+  document.getElementById('adManage').style.display=tab==='manage'?'block':'none';
+  if(tab==='manage')renderAdList();
+}
+function prevImg(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{adImg=ev.target.result;const p=document.getElementById('imgPv');p.src=adImg;p.style.display='block';};
+  r.readAsDataURL(f);
+}
+function addProd(){
+  const name=document.getElementById('ap-n').value.trim(),cat=document.getElementById('ap-c').value,price=parseFloat(document.getElementById('ap-p').value);
+  if(!name||!cat||!price){showToast('⚠️ Name, category and price are required');return;}
+  const old=parseFloat(document.getElementById('ap-o').value)||0,desc=document.getElementById('ap-d').value.trim()||'Phoenix Enterprises';
+  const badge=document.getElementById('ap-b').value,stars=parseInt(document.getElementById('ap-s').value)||5,reviews=parseInt(document.getElementById('ap-r').value)||0;
+  const em={glassware:'🥂',stainless:'⚙️',plastic:'🎨'};
+  prods.unshift({id:nextId++,name,desc,price,old,cat,badge,stars,reviews,emoji:em[cat]||'📦',img:adImg});
+  adImg='';document.getElementById('imgPv').style.display='none';document.getElementById('imgF').value='';
+  ['ap-n','ap-p','ap-o','ap-d'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('ap-c').value='';document.getElementById('ap-b').value='';document.getElementById('ap-s').value='5';document.getElementById('ap-r').value='';
+  renderP();showToast(`✅ "${name}" added to store!`);
+}
+function delProd(id){
+  const p=prods.find(x=>x.id===id);
+  if(confirm(`Remove "${p.name}" from store?`)){
+    prods=prods.filter(x=>x.id!==id);cart=cart.filter(c=>c.id!==id);wish=wish.filter(w=>w.id!==id);
+    renderP();updCart();updWish();renderAdList();showToast(`🗑️ "${p.name}" removed`);
+  }
+}
+function renderAdList(){
+  const list=document.getElementById('adList');
+  if(!prods.length){list.innerHTML='<p style="color:var(--muted);text-align:center;padding:32px">No products yet. Add your first product!</p>';return;}
+  list.innerHTML=prods.map(p=>{
+    const ih=p.img?`<img src="${p.img}">`:p.emoji;
+    return `<div class="apr"><div class="ai">${ih}</div><div style="flex:1"><div class="an2">${p.name}</div><div class="ap2">₹${p.price.toLocaleString('en-IN')}</div><span class="ac">${p.cat}</span></div><button class="adl" onclick="delProd(${p.id})">🗑️</button></div>`;
+  }).join('');
+}
+
+// TOAST
+let tTm;
+function showToast(msg){
+  const t=document.getElementById('toast'),m=document.getElementById('tmsg');
+  clearTimeout(tTm);m.textContent=msg;
+  t.classList.add('on');
+  const b=document.getElementById('tbar');b.style.animation='none';void b.offsetWidth;b.style.animation='tbar 2.8s linear';
+  tTm=setTimeout(()=>t.classList.remove('on'),3000);
+}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
+},{threshold:.08});
+document.querySelectorAll('.cc,.rc,.feat,.bvc').forEach((el,i)=>{
+  el.style.opacity='0';el.style.transform='translateY(32px)';
+  el.style.transition=`opacity .6s ease ${i*.07}s, transform .6s ease ${i*.07}s`;
+  obs.observe(el);
+});
+
+// INIT
+updCart();updWish();renderP();
+</script>
+</body>
+</html>
